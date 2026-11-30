@@ -134,6 +134,7 @@ This is the full map. Read the on-ramp (section 1) in order — each page points
 - [Set up the stack](./workflows/01-set-up-the-stack.md) — Obsidian + a file-capable AI; the foundation everything else builds on.
 - [Teach it who you are](./workflows/02-teach-it-who-you-are.md) — the onboarding interview that fills in your standing-instructions file and sets up your vault folders.
 - [Your first month](./workflows/your-first-month.md) — what to switch on, in what order: real projects on day one, a chief of staff and specialist agents from the start, the rest only when the work asks for it.
+- [Staying in control](./workflows/staying-in-control.md) — nervous about what an AI might do with your files and email? The difference between asking it to be careful and setting a control that makes it careful, the settings that keep it from acting without your say-so, and the safety nets that make mistakes recoverable. (Read it before you connect anything you care about.)
 
 ### 2. The foundation — make the AI know you *(desktop app)*
 
