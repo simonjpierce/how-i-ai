@@ -74,7 +74,7 @@ One note, newest entry first, each entry stamped from the clock: what is running
 
 ## Watching the budget
 
-The app reports the plan's weekly usage and how full each session's working memory is. The seat reads both every hour. Past a threshold the user set (the maintainer's is three-quarters of the week), it stops starting new work and asks one question: move to another plan you hold, or wait for the reset. Any session past about 40% full gets a mid-session save at its next pause (see [managing your token budget](../workflows/managing-your-token-budget.md)).
+The app reports the plan's weekly usage and how full each session's working memory is. The seat reads both every hour. Past a threshold the user set (the maintainer's is three-quarters of the week), it stops starting new work and asks one question: move to another plan you hold, or wait for the reset. Any session past about 60% full runs a mid-session save at its next pause (see [managing your token budget](../workflows/managing-your-token-budget.md)).
 
 ## What went wrong, and the rule that came from it
 
