@@ -1,6 +1,6 @@
 # Reference — Matching a photo-ID catalogue
 
-> **What this is.** The actual method behind [the *Matching a photo-ID catalogue* workflow](../workflows/matching-a-photo-id-catalogue.md), cleaned of the maintainer's personal specifics. It's a **starting point to adapt, not a drop-in command**: your platform, species and catalogue are shaped differently, so read it *with* your AI and build the version that fits. It was written for a team call on the Seychelles whale shark catalogue (September 2026) and is kept current as the work moves.
+> **What this is.** The actual method behind [the *Matching a photo-ID catalogue* workflow](../workflows/matching-a-photo-id-catalogue.md), cleaned of the maintainer's personal specifics. It's a **starting point to adapt, not a drop-in command**: your platform, species and catalogue are shaped differently, so read it *with* your AI and build the version that fits.
 >
 > **Credit.** The method builds on Jason Holmberg's cross-site discovery package for Wild Me — an all-pairs, all-sites sweep with a calibrated cutoff. The version here adds a margin-based stop rule (measured against animals removed from the gallery) and escalates a new batch site → region → ocean instead of comparing everything with everything. Wild Me's own `find-missed-matches` and `how-good-is-our-matching` agent skills describe the same read-only, human-confirms model.
 >
@@ -59,7 +59,7 @@ For each candidate pair, the AI builds a page: the query's cropped photo (the pl
 Naming conventions the maintainer follows for whale sharks:
 
 - A new individual needs a good **left**-side photo. Right-side-only sightings stay unnamed.
-- New names continue the site's series. In the Seychelles that's S-465 onwards as of September 2026.
+- New names continue the site's own numbering series.
 - An encounter is **approved** only once reviewed; "unidentifiable" is also a reviewed, final state.
 - The assignment and approval happen only after the reviewer's decision on that item, never before — by hand in the platform, or by the AI through the logged-in API once the reviewer has confirmed.
 - **Note scars in the same pass.** While each animal is on screen, the reviewer also records its scars: *none seen*, with the body regions the photos actually show (usually one flank), or each scar in plain words. The words are kept verbatim and coded into the scar-classification categories later (cause, severity, body region), so the naming pass also feeds a scarring dataset at almost no extra cost. A "none seen" row matters as much as a scar, because it's the denominator.
@@ -70,18 +70,9 @@ Every verdict goes into a plain decision file, one per review pass (JSON rows wi
 
 ## Mistakes that caught the maintainer out
 
-- **A mis-filed photo looks like a movement.** A "Tofo → Mafia" shark was a Mafia photo uploaded under the wrong site. The tell: its sighting date equalled its upload date, and the field logbook showed no trips then. Check the field record before calling any cross-site match a movement.
+- **A mis-filed photo looks like a movement.** An apparent movement between two sites turned out to be a photo uploaded under the wrong site. The tell: its sighting date equalled its upload date, and the field logbook showed no trips then. Check the field record before calling any cross-site match a movement.
 - **Duplicates arrive with different dates.** The same photo re-entered weeks or a year apart. A near-1.0 score is a better duplicate flag than a same-date check.
 - **Blank view angles hide animals.** 31 of one season's boxes had a blank or non-flank side recorded and were invisible to every matcher until fixed.
-- **Far-flung "likely" hits are usually noise.** Run 200 queries across two rings and several false flags are expected at a 3% rate. A Seychelles shark "likely" matching one in the Andaman Sea is a review item, not a finding.
+- **Far-flung "likely" hits are usually noise.** Run 200 queries across two rings and several false flags are expected at a 3% rate. A shark "likely" matching one an ocean basin away is a review item, not a finding.
 - **Head-on crops and collapsed boxes** (a sliver of a box) produce confident-looking false leads. Check the crop before the score.
 - **The platform's search index lags edits by ten minutes or more**, so re-run an audit after changes settle, not straight away.
-
-## Worked example: Seychelles, September 2026
-
-Kept current during the work. Counts come from the audit and run reports, not from memory.
-
-- **Catalogue (25 Sep):** 924 encounters, 469 named individuals. 861 of the 875 sightings from before 2020 (or with no date) have a fingerprint; one named animal has none.
-- **Since 2020 (49 encounters):** 12 named, and up to 23 unnamed sharks with a good left photo (19 from October 2025, 4 from 2021–22; one of the 2021–22 sharks was uploaded twice). Also 4 right-side only, 7 video only, and 2 with no usable photo. One Madagascar shark seen in 2019 was re-found in the Seychelles in 2025 without being pointed at it, and confirmed by eye. Two October 2025 sightings came up as "possible" returns of sharks last seen in 2007 and 2015; on the side-by-side look both were different animals, a reminder that a good story is not a match.
-- **Old, never-linked sightings:** 216 historical encounters had no individual; 205 were matchable. The run flagged 62 as near-identical to photos already in the catalogue, 20 as likely re-sightings of named Seychelles sharks and 11 as possible ones. 8 matched another unlinked sighting, 19 had a likely or possible hit outside the Seychelles (to be treated as review items), and 85 matched nothing.
-- **Next:** a naming pass for the 23 candidates with the team, then approval, then the historical clean-up.

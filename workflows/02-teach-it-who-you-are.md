@@ -4,7 +4,7 @@ Once the stack is running, the next step is to teach the AI who you are — so i
 
 This is an idea file. Paste it into Claude Code and it'll run this as an interview with you, writing the files as it goes — you don't fill anything in by hand.
 
-**One setup tweak first.** So the AI can actually create those files without stopping to ask permission at every step, switch it to its most autonomous mode — in the Claude desktop app, use the permission-mode selector in the prompt box and choose **Auto** (in the terminal version, press **Shift-Tab** to cycle to it). Otherwise the interview keeps halting on yes/no prompts and feels broken when it's really just being cautious. You can switch it back any time.
+**One setup tweak first.** So the AI can actually create those files without stopping to ask permission at every step, switch it to its most autonomous mode — in the Claude desktop app, use the permission-mode selector in the prompt box and choose **Auto**, where a separate safety check reviews each action before it runs. Otherwise the interview keeps halting on yes/no prompts and feels broken when it's really just being cautious. Work in the new vault folder you made for this, not your whole home folder, and you can switch it back any time; [staying in control](./staying-in-control.md) covers the settings that make it ask before anything you can't take back.
 
 ## The core idea
 
@@ -16,7 +16,7 @@ You don't *write* it — you *teach* it, two ways that stack: hand the AI what y
 
 If you've been using ChatGPT or Claude in a browser for a while, it has quietly built up a picture of you — your work, your projects, how you write. You can hand that straight over as a starting point instead of rebuilding it from scratch.
 
-Ask your current chatbot something like: *"Write out everything you know about me — my work, my role, my projects, how I like you to respond — as a single document I can copy."* (In ChatGPT this draws on its Memory; Claude can do the same.) Copy what it gives you, paste it into your Claude Code session, and say *"use this to start my standing-instructions file."* In thirty seconds you've seeded the file with months of accumulated context.
+Ask your current chatbot something like: *"Write out everything you know about me — my work, my role, my projects, how I like you to respond — as a single document I can copy."* (In ChatGPT this draws on its Memory; Claude can do the same.) Copy what it gives you, paste it into your Claude Code session, and say *"use this to start my standing-instructions file."* In thirty seconds you've seeded the file with months of accumulated context. Read it before you paste it, though, and leave out anything you'd rather not have sitting in a file on your computer, such as other people's details or work that isn't yours to share.
 
 No history to draw on? Skip this — the interview below covers it.
 

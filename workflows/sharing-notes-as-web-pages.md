@@ -6,7 +6,7 @@ This is an idea file. Paste it into your AI agent — Claude Code or Codex — t
 
 ## The core idea
 
-You finish something worth sharing — a review of a collaborator's grant, an explainer of a process, a short briefing — and now you want to *hand it to one person*. The usual routes all have friction. A file attachment is clunky and unversioned. A Google Doc drags the thing into someone's Drive, invites permission faff, and signals "please edit me." Pasting into an email loses the formatting. What you actually want is a plain link: they click, they read, done.
+You finish something worth sharing — an explainer of a process, a reading list, a short briefing on a published paper — and now you want to *hand it to one person*. The usual routes all have friction. A file attachment is clunky and unversioned. A Google Doc drags the thing into someone's Drive, invites permission faff, and signals "please edit me." Pasting into an email loses the formatting. What you actually want is a plain link: they click, they read, done.
 
 Your notes are already markdown — plain text with simple formatting — so the gap between "a note on your machine" and "a web page with a URL" is small: a generator turns the text into a web page, and a host puts it at a shareable address. A **static-site host** closes it for free: it takes plain files and serves them as web pages at a public address, with no server to run or pay for. The maintainer uses **Cloudflare Pages** (GitHub Pages and Netlify are equivalent free options); the page is built with **Astro**, a lightweight static-site generator, so each note comes out styled to match the maintainer's other sites instead of looking like a raw text dump.
 

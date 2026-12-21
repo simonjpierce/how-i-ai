@@ -1,6 +1,6 @@
 # Reference — Running many sessions at once
 
-> **What this is.** The actual method behind [the *Running many sessions at once* workflow](../workflows/running-many-sessions-at-once.md), cleaned of the maintainer's personal specifics. A **starting point to adapt, not a drop-in.** Assumes git and a Unix-like shell; the maintainer's terminal is Ghostty on macOS.
+> **What this is.** The actual method behind [the *Running many sessions at once* workflow](../workflows/running-many-sessions-at-once.md), cleaned of the maintainer's personal specifics. A **starting point to adapt, not a drop-in.** Assumes git and a Unix-like shell for the AI to run its commands in; the maintainer himself works in the Claude desktop app on macOS and never types into a terminal.
 
 ## The collision guard (advisory, three hooks)
 

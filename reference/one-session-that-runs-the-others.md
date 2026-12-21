@@ -24,7 +24,7 @@ The app offers a tool for starting a session with a title, a brief, a model, and
 Two quirks worth knowing, both seen in November 2026:
 
 - **A new session started at a lower effort than requested.** The app launched fresh sessions at medium effort whatever was passed, and applied a change only from the next turn. The working route: start the session with a one-line holding message ("reply ready and wait"), set its effort with the session-settings tool, then send the real brief as the second message. The process list does not show the effort a turn used; the session's own transcript does.
-- **Sessions can't be started from every kind of turn.** A start was refused on a turn triggered by a timer or by another session's report, and while the user was driving the seat from a phone. So work that needs a new session waits for a message typed at the desktop, and the seat says so in one line; it does not work around the refusal.
+- **Sessions can't be started from every kind of turn.** A start was refused on a turn triggered by a timer or by another session's report. It was also refused from the phone while a timer lived inside the seat, because the app couldn't tell the user's messages from the timer's; moving the timers out of the seat (next section) fixed that. Work that still can't start waits for the user's next message, and the seat says so in one line; it does not work around the refusal.
 
 ## Checking a report
 
@@ -45,13 +45,13 @@ When reading another session's transcript, mask long unbroken strings before pri
 
 One review, one fix pass is the rule for ordinary work. A builder builds, one independent check asks "would this fail or lose something in ordinary use?", the builder fixes what it finds, and the work proceeds. Re-review is kept for three cases: jobs that run unattended and change notes, calendar, or money; numbers in scientific outputs; and changes to shared machinery.
 
-## The two timers
+## The scheduled checks
 
-Both are scheduled prompts inside the seat's own session. In the maintainer's setup they are session-only and expire after seven days, so the first step of the daily check is to list the timers and re-create any that are missing or about to lapse.
+Both checks are started by the desktop app's own scheduled tasks, each a small fresh session that sends the seat its check prompt. The seat holds no timers of its own. (The maintainer first kept them as timers inside the seat; they lapsed after seven days, and while they existed the app refused to start new sessions from his phone.)
 
-**The daily check** (early morning) walks a numbered list kept in the vault. The rule for every item is *outcomes, not exit codes*: not "did the job run" but "did the draft reach the drafts folder", "is today's plan dated today and free of leftover clutter", "did the open-questions count fall". Each number is measured that morning; a figure copied from yesterday's log once cost a correction. Breakdowns go to the upkeep session as one ranked message with the evidence, ending "keep going through the list without stopping between items unless one needs the user's decision, stated in full" — a hand-off that names only the next item makes that session stop and wait an hour for the next nudge.
+**The daily check** (early morning, with a shorter evening pass) walks a numbered list kept in the vault. Since December 2026 the list covers what reached the user's day and what the sessions did with his words; whether each scheduled job ran is the upkeep session's job, not this one. The rule for every item is *outcomes, not exit codes*: not "did the job run" but "did the draft reach the drafts folder", "is today's plan dated today and free of leftover clutter", "did the open-questions count fall". Each number is measured that morning; a figure copied from yesterday's log once cost a correction. Breakdowns go to the upkeep session as one ranked message with the evidence, ending "keep going through the list without stopping between items unless one needs the user's decision, stated in full" — a hand-off that names only the next item makes that session stop and wait an hour for the next nudge.
 
-**The hourly check** runs one small script that prints, for each main session, its last activity, anything the user typed there in the last hour, and its latest report; then the plan usage figure. Its prompt ends "silent turn unless something changed that the user would act on". It never messages a session the user is mid-conversation in.
+**The hourly look** reads, for each main session, its last activity, anything the user typed there in the last hour, and its latest report; then the plan usage figure. It ends in silence unless something changed that the user would act on, and it never messages a session the user is mid-conversation in. What it found goes in an hourly log, not to the user.
 
 Both append one dated line to a check log. Times come from the clock (`date`), run in the same step that writes the line; estimated times drifted by up to two hours in a long session and were then copied into other notes.
 
@@ -66,7 +66,7 @@ Both append one dated line to a check log. Times come from the clock (`date`), r
 
 A session the seat started, whose work is finished with nothing waiting on the user, is asked to run the end-of-session routine (see [the session loop](../workflows/the-session-loop.md)). Anything that routine would ask the user is written into its handoff entry instead. The seat checks the close-out's commit and handoff entry, then archives the session. Three at a time at most, since their commits share one repository. Sessions the user is using as a running conversation, or that hold a decision for them, are theirs to close.
 
-For daily agent runs: one session per agent per day, yesterday's closed and archived before today's starts.
+For daily agent runs: one standing session per agent, which gets a fresh brief each morning once yesterday's turn has finished. Two runs for the same agent never overlap.
 
 ## The restart note
 
@@ -74,7 +74,7 @@ One note, newest entry first, each entry stamped from the clock: what is running
 
 ## Watching the budget
 
-The app reports the plan's weekly usage and how full each session's working memory is. The seat reads both every hour. Past a threshold the user set (the maintainer's is three-quarters of the week), it stops starting new work and asks one question: move to another plan you hold, or wait for the reset. Any session past about 60% full runs a mid-session save at its next pause (see [managing your token budget](../workflows/managing-your-token-budget.md)).
+The app reports the plan's weekly usage and how full each session's working memory is. The seat reads both every hour. Past a threshold the user set (the maintainer's is about 85% of the week), it closes every session out (finished ones archived, the rest emptied so they restart from their own notes), closes itself last, and tells the user the move to his second account is ready. Any session past about 60% full runs a mid-session save at its next pause (see [managing your token budget](../workflows/managing-your-token-budget.md)).
 
 ## What went wrong, and the rule that came from it
 
@@ -84,6 +84,8 @@ The app reports the plan's weekly usage and how full each session's working memo
 - **Two sessions for the same agent** were open at once after a publish step was handed to yesterday's session. One session per agent, and the run that prepares a fix publishes it.
 - **The seat wrote a rule it had made up as if the user had said it.** Hence the quote-and-date requirement above.
 - **A report was relayed whole.** The user wants the highest-value item, then the next once that one is settled.
+- **The seat became a stream of reports.** Every child's note produced a message to the user. The rule now: a message carries only a decision that is his, or a mistake or risk he would act on; a turn with nothing for him ends in a few words, and the record goes in the hourly log.
+- **A passing remark hardened into a rule.** A child session took an offhand comment from a walk as standing policy and overrode recent, detailed work. The seat now checks each child turn for this, and a quick remark that clashes with recent work becomes an option or one question, never a sweeping change.
 
 ## What stays yours
 

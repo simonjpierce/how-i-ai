@@ -12,7 +12,7 @@ The AI that knows your work lives on your computer, because that's where your no
 
 The fix is one home and one window onto it. The home is the desktop app's **Code tab**, where sessions read and write your vault. The window is your phone: through a Claude Code feature called **Remote Control**, the Claude mobile app connects to a session that's running on your computer, so you're talking to the same session, with the same files, from wherever you are.
 
-That is now the maintainer's whole set-up: the desktop app at the desk, the mobile app connected to it when he's away. It used to involve a terminal, a separate dictation service, and a second voice app; it doesn't any more, and it's much more self-contained for it.
+That is now the maintainer's whole set-up: the desktop app at the desk, the mobile app connected to it when he's away, one session per piece of work in the app's sidebar. It used to involve a terminal, a separate dictation service, and a second voice app; it doesn't any more, and it's much more self-contained for it.
 
 ## The pieces
 
@@ -24,7 +24,7 @@ That is now the maintainer's whole set-up: the desktop app at the desk, the mobi
 
 ## What this does *not* do
 
-It doesn't put your work in the cloud. If your computer is off, nothing runs, and the phone can't reach your files on its own. It's also not quite the full desk experience: in the maintainer's set-up, a session driven from the phone can't always start new sessions of its own, so the walk writes the brief down and the main session on the Mac starts the work. And it doesn't replace reading at the desk. Long results are better saved for when you're back than read on a phone screen mid-walk.
+It doesn't put your work in the cloud. If your computer is off, nothing runs, and the phone can't reach your files on its own. It's also not quite the full desk experience. In the maintainer's set-up only the chief-of-staff session starts new sessions, so a walk driven from the phone writes the brief down and the chief of staff starts the work. (Starting sessions from the phone was refused for a while; the cause turned out to be timers running inside the session, and moving them to the app's scheduled tasks fixed it.) And it doesn't replace reading at the desk. Long results are better saved for when you're back than read on a phone screen mid-walk.
 
 ## Note
 

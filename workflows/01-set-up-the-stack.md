@@ -53,13 +53,13 @@ This matters more than it looks. Claude Code picks a default model for you, and 
 
 **What I use (as of 2026-09-23):** **Claude Opus 5.5, at *high* effort**, for all my interactive work. I moved to it from Claude Fable 5.1 the day it launched: Anthropic's own comparison put Opus 5.5 level with or ahead of Fable on every benchmark at a fraction of the cost per task, and it passed a source-checked research test that Fable failed, which matters for scientific work. Anthropic's default is *medium* effort and that is the sensible starting point; I run high and watch the quota. Background and overnight jobs run on Opus at high effort; my independent second model is OpenAI's Astra, on high effort, run through Codex. If Opus 5.5 isn't in your model picker, pick the most capable Claude your plan offers.
 
-**How to change it:** in the desktop app, use the model picker next to the prompt box. In the terminal, type `/model` and choose the model and effort level there. To make it stick, put `"model"` and `"effortLevel"` in your settings file — or just ask your AI to set its own default model and effort for you.
+**How to change it:** in the desktop app, use the model picker next to the prompt box (in a terminal, `/model` does the same). To make it stick, put `"model"` and `"effortLevel"` in your settings file — or just ask your AI to set its own default model and effort for you.
 
 This block is kept current: I'll update it if my daily driver changes. Model names churn quickly, so treat this as "the best available Claude, at moderate effort" if the names here have moved on.
 
 ## What this does *not* require
 
-It doesn't require the terminal, a specific AI vendor, or any particular operating system. It doesn't require you to be technical — the AI does the fiddly parts if you let it. And it doesn't require committing to the whole system up front: the foundation is enough to be useful on day one, and you add the rest (the workflows) when a need shows up.
+It doesn't require a terminal (I don't use one), a specific AI vendor, or any particular operating system. It doesn't require you to be technical — the AI does the fiddly parts if you let it. And it doesn't require committing to the whole system up front: the foundation is enough to be useful on day one, and you add the rest (the workflows) when a need shows up.
 
 ## Note
 
