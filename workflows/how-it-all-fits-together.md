@@ -1,6 +1,6 @@
 # How it all fits together
 
-Here's how I actually use this system now, as of late December 2026. Seeing the whole shape of a reasonably mature (albeit rapidly iterating) system might help the individual pieces make more sense.
+Here's how I actually use this system. Seeing the whole shape might help the individual pieces make more sense.
 
 This is an orientation piece, not a setup task. It's the next few pages that start you building the foundations of your own system. (Though paste this page's address into Claude Code if you want to talk through how this shape would map onto your own work.)
 
@@ -8,11 +8,11 @@ This is an orientation piece, not a setup task. It's the next few pages that sta
 
 Going forward, we'll often discuss each workflow as a single capability: writing a paper, doing 'deep research' on a topic, transcribing a meeting, or setting the AI to work while you pop out for a walk. On their own, each can be very useful. The real magic happens when they work together, and when there's some structure deciding what gets your attention.
 
-The way I think about it now is a small organisation. I'm the one who decides and presses Send. A team of AI assistants does the remembering, preparing and checking. And, like any organisation, it needs a bit of management, or the team buries the person at the top in reports.
+I think of it as a small organisation. I'm the one who decides and presses Send. A team of AI assistants does the remembering, preparing and checking. And, like any organisation, it needs a bit of management, or the team buries the person at the top in reports.
 
 ## Where I work
 
-Everything runs in the **Claude desktop app** on my Mac, in its Code tab. I don't use a terminal any more. Each piece of work gets **its own session** (one conversation with its own job), and they all sit in the app's sidebar, where I can open, steer or stop any of them. When I'm away from the desk I talk to the same sessions from the Claude app on my phone, through a feature called Remote Control; the files never leave the Mac. Mostly I talk rather than type. See [the desktop app and your phone](./the-desktop-app-and-your-phone.md).
+Everything runs in the **Claude desktop app** on my Mac, in its Code tab. I don't use a terminal. Each piece of work gets **its own session** (one conversation with its own job), and they all sit in the app's sidebar, where I can open, steer or stop any of them. When I'm away from the desk I talk to the same sessions from the Claude app on my phone, through a feature called Remote Control; the files never leave the Mac. I talk rather than type almost all the time. See [the desktop app and your phone](./the-desktop-app-and-your-phone.md).
 
 ## The cast
 
@@ -27,7 +27,7 @@ Everything runs in the **Claude desktop app** on my Mac, in its Code tab. I don'
 
 Here's my actual rhythm when I'm at home.
 
-**Overnight.** From about 10pm the system prepares tomorrow. New material from the day (saved articles, papers, voice notes, meeting recordings) gets filed into the vault. Replies and donor thank-yous are drafted for me to check, never sent. Each standing meeting gets a short prep note. The questions for my morning walk are gathered and checked first, because they're what the morning depends on. Backups and health checks run, and anything that failed is meant to be fixed and re-run before I'm up. The night keeps to this routine work; bigger jobs start in the daytime, where I can see them.
+**Overnight.** From about 10pm the system prepares tomorrow. New material from the day (saved articles, papers, voice notes, meeting recordings) gets filed into the vault. Replies and donor thank-yous are drafted for me to check, never sent. Each standing meeting gets a short prep note. The questions for my morning walk are gathered and checked first, because they're what the morning depends on. Backups and health checks run, and anything that failed goes to the upkeep session to fix. The night keeps to this routine work; bigger jobs start in the daytime, where I can see them.
 
 **My morning walk.** I talk to the system from my phone, through a session on my Mac. It asks me the questions only I can answer, most pressing first, each one laid out with the evidence so I can react rather than start from scratch. The test for a walk question is simple: what work does my answer start, and why can't the AI just decide it? If it can take the next step sensibly on its own, it should, and I'll see the result before anything is sent. I answer out loud, stream of consciousness, no structure; it's basically verbal journalling to help cage my monkey brain. Each answer sets work going while I keep walking. When something bigger needs doing, like research plus a full draft, it offers to start it as its own session; I say yes, and it's under way before I'm home. Reading and editing drafts waits for the desk. See [the interview loop](./the-interview-loop.md).
 
@@ -35,7 +35,7 @@ Here's my actual rhythm when I'm at home.
 
 The shape of the day is deliberate. Mornings belong to the single most important thing for the non-profit I run. From about noon it's management mode: a fundraising hour and a communications hour, mostly checking and sending drafts that were prepared earlier. Later in the day comes the other work (photography, my websites, personal admin), still on the same list, ranked with everything else.
 
-**Quick decisions in one place.** Replies and small decisions are moving onto a single page, like a binder on my desk: who it's about, a recommendation, the choices, and an editable draft. When I press Send there, it sends exactly what's in the box, from my own account. It started with donor thank-yous and is growing one kind of item at a time.
+**Quick decisions in one place.** Quick replies and small decisions go on a single page, like a binder on my desk: who it's about, a recommendation, the choices, and an editable draft. When I press Send there, it sends exactly what's in the box, from my own account. Start with one kind of item, like thank-yous, and add others one at a time.
 
 **The work itself.** Each task gets done with whichever capability fits it, and the variety across a day is wide:
 
@@ -51,16 +51,16 @@ The shape of the day is deliberate. Mornings belong to the single most important
 
 **Evening.** Nothing to decide. The bigger jobs already started on the morning walk, and the night keeps to routine work that needs no one watching.
 
-## Keeping it honest
+## Checking the work
 
 A system this size goes wrong in quiet ways, so checking is built in rather than added on:
 
 - **A different model checks the work.** Analyses, manuscripts, formal writing and anything consequential get an independent check from a different model family before they reach me. See [can we trust the machines?](./the-trust-spine.md)
-- **One check, one fix, then move on.** I used to let reviews loop until two models agreed, and they mostly turned up very unlikely edge cases. Now it's one independent review, one fix pass, and the work proceeds. A closing re-check stays only for work that runs unattended and changes my notes, calendar or money, for numbers in scientific outputs, and for changes that a lot else depends on.
+- **One check, one fix, then move on.** One independent review, one fix pass, and the work proceeds. Reviewing in a loop until two models agree mostly turns up very unlikely edge cases. A closing re-check stays only for work that runs unattended and changes my notes, calendar or money, for numbers in scientific outputs, and for changes that a lot else depends on.
 - **Reports are claims, not proof.** A session saying "done" is where the checking starts: is the file there, does the page show the change, was the number re-counted?
 - **I set the limits; the AI makes the technical calls.** Sending, publishing, money, passwords, confidential matters and deleting stay mine. Within those lines, technical decisions are the AI's to make and report. See [staying in control](./staying-in-control.md).
 
-It doesn't all work yet. I've written down the honest version in [what still goes wrong](./what-still-goes-wrong.md).
+For the ways it can go wrong, and what to do about them, see [common problems](./common-problems.md).
 
 ## Zooming out: the loops
 

@@ -53,7 +53,7 @@ Each decision entry that might age carries `**Revisit by:** YYYY-MM-DD`. The wee
 2. Pre-assesses each from evidence before asking: mechanism still in force? superseded by a later entry? measurement available? Writes a one-line verdict under the entry (`**Revisited:** <date> — <finding>`).
 3. Asks only where the verdict needs a human: extend (with a reason and a new date), close, or reverse.
 
-The maintainer's log holds ~900 revisit dates; the walk is what makes them real.
+The walk is what makes the dates real.
 
 ## The enforcement layers
 

@@ -1,6 +1,6 @@
 # Reference — One session that runs the others
 
-> **What this is.** The actual method behind [the *One session that runs the others* workflow](../workflows/one-session-that-runs-the-others.md), cleaned of the maintainer's personal specifics. A **starting point to adapt, not a drop-in.** It assumes the Claude desktop app's Code tab, where one session can start, message, read, and archive others; the behaviour described is what the maintainer saw in November 2026 and the app changes often, so test each point before relying on it.
+> **What this is.** The actual method behind [the *One session that runs the others* workflow](../workflows/one-session-that-runs-the-others.md), cleaned of the maintainer's personal specifics. A **starting point to adapt, not a drop-in.** It assumes the Claude desktop app's Code tab, where one session can start, message, read, and archive others; the app changes often, so test each point before relying on it.
 
 ## What the seat is given
 
@@ -18,13 +18,13 @@ The app offers a tool for starting a session with a title, a brief, a model, and
 
 - **Say what it is first.** One bold title line and one sentence in the chat before the call, so the user sees what is being started and why.
 - **Write a brief that stands alone.** The new session has none of the conversation. A brief carries: the user's own words that prompted it (quoted, with the date); the task; the files and folders to read first; how to proceed; the limits; what done looks like; and "do not message the orchestrator — your end-of-turn report reaches it automatically".
-- **Name the limits in the words that matter.** "Nothing is sent, posted, published live, or written to a shared document or chat." An early brief that said only "nothing is sent" left a session free to edit a shared document.
+- **Name the limits in the words that matter.** "Nothing is sent, posted, published live, or written to a shared document or chat." A brief that says only "nothing is sent" leaves a session free to edit a shared document.
 - **Record it.** New work gets a line in the projects list in the same turn, or it is invisible to the next day's plan.
 
-Two quirks worth knowing, both seen in November 2026:
+Two quirks worth knowing:
 
-- **A new session started at a lower effort than requested.** The app launched fresh sessions at medium effort whatever was passed, and applied a change only from the next turn. The working route: start the session with a one-line holding message ("reply ready and wait"), set its effort with the session-settings tool, then send the real brief as the second message. The process list does not show the effort a turn used; the session's own transcript does.
-- **Sessions can't be started from every kind of turn.** A start was refused on a turn triggered by a timer or by another session's report. It was also refused from the phone while a timer lived inside the seat, because the app couldn't tell the user's messages from the timer's; moving the timers out of the seat (next section) fixed that. Work that still can't start waits for the user's next message, and the seat says so in one line; it does not work around the refusal.
+- **A new session can start at a lower effort than you asked for,** with a change applying only from the next turn. The safe route: start the session with a one-line holding message ("reply ready and wait"), set its effort with the session-settings tool, then send the real brief as the second message. The process list does not show the effort a turn used; the session's own transcript does.
+- **Sessions can't be started from every kind of turn.** A start is refused on a turn triggered by a timer or by another session's report. Keep timers out of the seat (see the scheduled checks below), or starts from the phone can be refused too. Work that still can't start waits for the user's next message, and the seat says so in one line; it does not work around the refusal.
 
 ## Checking a report
 
@@ -47,19 +47,19 @@ One review, one fix pass is the rule for ordinary work. A builder builds, one in
 
 ## The scheduled checks
 
-Both checks are started by the desktop app's own scheduled tasks, each a small fresh session that sends the seat its check prompt. The seat holds no timers of its own. (The maintainer first kept them as timers inside the seat; they lapsed after seven days, and while they existed the app refused to start new sessions from his phone.)
+Both checks are started by the desktop app's own scheduled tasks, each a small fresh session that sends the seat its check prompt. The seat holds no timers of its own: timers inside a session lapse after seven days and can block starting new sessions from the phone.
 
-**The daily check** (early morning, with a shorter evening pass) walks a numbered list kept in the vault. Since December 2026 the list covers what reached the user's day and what the sessions did with his words; whether each scheduled job ran is the upkeep session's job, not this one. The rule for every item is *outcomes, not exit codes*: not "did the job run" but "did the draft reach the drafts folder", "is today's plan dated today and free of leftover clutter", "did the open-questions count fall". Each number is measured that morning; a figure copied from yesterday's log once cost a correction. Breakdowns go to the upkeep session as one ranked message with the evidence, ending "keep going through the list without stopping between items unless one needs the user's decision, stated in full" — a hand-off that names only the next item makes that session stop and wait an hour for the next nudge.
+**The daily check** (early morning, with a shorter evening pass) walks a numbered list kept in the vault. The list covers what reached the user's day and what the sessions did with his words; whether each scheduled job ran is the upkeep session's job, not this one. The rule for every item is *outcomes, not exit codes*: not "did the job run" but "did the draft reach the drafts folder", "is today's plan dated today and free of leftover clutter", "did the open-questions count fall". Each number is measured that morning, never copied from yesterday's log. Breakdowns go to the upkeep session as one ranked message with the evidence, ending "keep going through the list without stopping between items unless one needs the user's decision, stated in full" — a hand-off that names only the next item makes that session stop and wait an hour for the next nudge.
 
 **The hourly look** reads, for each main session, its last activity, anything the user typed there in the last hour, and its latest report; then the plan usage figure. It ends in silence unless something changed that the user would act on, and it never messages a session the user is mid-conversation in. What it found goes in an hourly log, not to the user.
 
-Both append one dated line to a check log. Times come from the clock (`date`), run in the same step that writes the line; estimated times drifted by up to two hours in a long session and were then copied into other notes.
+Both append one dated line to a check log. Times come from the clock (`date`), run in the same step that writes the line; estimated times drift badly in a long session and then get copied into other notes.
 
 ## Questions and approvals
 
 - **One question per message**, as the heading of the message, then why it matters, then numbered options with the recommended one first. A bare-number reply is echoed back ("your '1' answers …") before acting.
 - **A pending question is restated in full or not mentioned.** A hook on the seat blocks replies that refer to an open question without restating it.
-- **What is never relayed.** A "publish", a "send", a write to a shared database, or any approval that lowers a safeguard. The seat restates the child's question in its own reply, links the child's window, and says the answer must be typed there. In the maintainer's setup, the app's automatic permission check on the child judges the user's own latest message in that session, so a relayed go-ahead was refused anyway. Without that check, this rule is the only thing stopping a relayed yes.
+- **What is never relayed.** A "publish", a "send", a write to a shared database, or any approval that lowers a safeguard. The seat restates the child's question in its own reply, links the child's window, and says the answer must be typed there. In the maintainer's setup, the app's automatic permission check on the child judges the user's own latest message in that session, so a relayed go-ahead is refused anyway. Without that check, this rule is the only thing stopping a relayed yes.
 - **What is relayed.** Answers that only steer drafting or preparation, passed word for word in quotation marks with the date.
 
 ## Closing sessions out
@@ -76,16 +76,16 @@ One note, newest entry first, each entry stamped from the clock: what is running
 
 The app reports the plan's weekly usage and how full each session's working memory is. The seat reads both every hour. Past a threshold the user set (the maintainer's is about 85% of the week), it closes every session out (finished ones archived, the rest emptied so they restart from their own notes), closes itself last, and tells the user the move to his second account is ready. Any session past about 60% full runs a mid-session save at its next pause (see [managing your token budget](../workflows/managing-your-token-budget.md)).
 
-## What went wrong, and the rule that came from it
+## Mistakes to avoid
 
-- **A session told to rest can't wake itself.** If a step is tied to a clock time, the seat does the check itself or messages the session then.
-- **"Resume" sent while a test run was still going** started a second run on top of it. Check live processes and read the session's last message first; send the nudge in a later step.
-- **A status page said a paused job was "working".** Registers are pointers; the check reads the output.
-- **Two sessions for the same agent** were open at once after a publish step was handed to yesterday's session. One session per agent, and the run that prepares a fix publishes it.
-- **The seat wrote a rule it had made up as if the user had said it.** Hence the quote-and-date requirement above.
-- **A report was relayed whole.** The user wants the highest-value item, then the next once that one is settled.
-- **The seat became a stream of reports.** Every child's note produced a message to the user. The rule now: a message carries only a decision that is his, or a mistake or risk he would act on; a turn with nothing for him ends in a few words, and the record goes in the hourly log.
-- **A passing remark hardened into a rule.** A child session took an offhand comment from a walk as standing policy and overrode recent, detailed work. The seat now checks each child turn for this, and a quick remark that clashes with recent work becomes an option or one question, never a sweeping change.
+- **Expecting a resting session to wake itself.** It can't. If a step is tied to a clock time, the seat does the check itself or messages the session then.
+- **Sending "resume" while a run is still going.** That can start a second run on top of the first. Check live processes and read the session's last message first; send the nudge in a later step.
+- **Trusting a status page.** It can say "working" for a job that's paused. The check reads the output.
+- **Two sessions open for the same agent.** Keep one session per agent, and let the run that prepares a fix publish it.
+- **Writing down a rule the user never gave.** Hence the quote-and-date requirement above.
+- **Relaying a report whole.** Give the user the highest-value item, then the next once that one is settled.
+- **Becoming a stream of reports.** A message carries only a decision that is the user's, or a mistake or risk they would act on. A turn with nothing for them ends in a few words, and the record goes in the hourly log.
+- **Letting a passing remark harden into a rule.** Check each child turn for this. A quick remark that clashes with recent, detailed work becomes an option or one question, never a sweeping change.
 
 ## What stays yours
 

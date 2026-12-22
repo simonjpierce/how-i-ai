@@ -15,7 +15,7 @@
 | The action is legitimate but wasteful | Code — a *warn* |
 | You're about to reword a rule for the second time | Stop; measure; probably code |
 
-The evidence that settled this for the maintainer, from a weekly fix-efficacy table: one week, four fixes — the one code fix cut its class 57%; all three prose fixes were flat or worse (one class 5 → 13 a week). Repeated for memory-file overflow (prose: file grew 190 → 193 lines in a night; hook: trend reversed), symlink writes (three months of prose moved 10 → 7 a week; a hook made the next attempt correct first time), and read scoping.
+For failures like memory-file overflow, writes through a symlink, and unscoped reads, rewording a written rule rarely moves the count; a hook does.
 
 ## Anatomy of a hook
 
@@ -43,19 +43,19 @@ Rules the skeleton encodes:
 
 - **Fail open.** Missing `jq`/`python3`, unparseable stdin, a path that doesn't exist, a symlink that won't resolve — all exit 0 with no output. A guard must never turn "file absent" into a warning that reads like "file too large".
 - **Parse, don't grep.** Read `tool_input.command` / `tool_input.file_path` from the JSON; tokenise shell commands with `shlex` rather than regex on the raw string, and skip heredocs and command substitutions (they're targeted by construction).
-- **Heredoc trap.** If the Python body arrives via `<<'PY'`, the hook JSON must travel in an environment variable — piping it is silently shadowed by the heredoc. The maintainer's first read-guard blocked nothing for exactly this reason.
+- **Heredoc trap.** If the Python body arrives via `<<'PY'`, the hook JSON must travel in an environment variable — piping it is silently shadowed by the heredoc, and the guard then blocks nothing.
 
 ## Warn versus block
 
 - **Block (exit 2, message on stderr)** when: the action would fail regardless (a write through a symlink, an over-cap memory write); or the harm is real and hard to undo (a recursive delete on an unenumerated folder, a commit on the wrong branch, sending an email). The message **must** contain the exact corrected call: *"retry with `limit: 500, offset: 0`"*, *"the real path is …"*. Test: an unattended run that hits this block loses one tool call and continues.
 - **Warn (exit 0 plus model-facing context)** for the legitimate-but-costly: unbounded `cat`, `git diff` without `--stat`, a path that should be quoted. A week of warnings changes the habit; a block here would strand overnight work.
-- **Test the exact case before you cut.** The ledger showed one block (a `cd` into the working folder, guarding against the shell directory leaking into later calls) firing 348 times in a fortnight, and after a harness change it looked like pure cost. It was downgraded to a warn; a live test of the exact case then showed the directory still leaked, and it was a block again within the hour. The ledger tells you *where* to look; only a test of the exact case the guard covers tells you whether it's cruft.
+- **Test the exact case before you cut.** A block that fires hundreds of times a fortnight can look like pure cost and still be needed. The ledger tells you *where* to look; only a test of the exact case the guard covers tells you whether it's cruft.
 
 ## The model-facing channel
 
-A `PreToolUse` hook that `echo`s and exits 0 writes to the *terminal*, which the model never reads. Verified both ways in one session: the correct message appeared on stdout in a manual test, and the real run showed the error with no hook message attached. Ten hooks had fired ~150 times a week into that dead channel, and three fix-efficacy entries had been scored against advice that was never delivered.
+A `PreToolUse` hook that `echo`s and exits 0 writes to the *terminal*, which the model never reads. A manual test won't reveal this: the message appears on stdout there, while in a real run the model sees no hook message at all.
 
-Use the structured output — currently `{"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": "…"}}` on stdout — for anything a *warn* wants the model to see. Blocks (exit 2 + stderr) already reach the model and need no conversion. Put the envelope in one shared `warn.sh` helper so every hook uses the same shape, and note in each converted hook that its earlier measurements were against undelivered advice.
+Use the structured output — currently `{"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": "…"}}` on stdout — for anything a *warn* wants the model to see. Blocks (exit 2 + stderr) already reach the model and need no conversion. Put the envelope in one shared `warn.sh` helper so every hook uses the same shape. If you convert a hook that only echoed, discount its earlier measurements: the model never saw the advice.
 
 ## The firing ledger
 
@@ -75,7 +75,7 @@ Best-effort throughout: if the ledger can't write, the hook still runs and its r
 ## Hooks the maintainer runs, by event (for shape, not to copy)
 
 - `SessionStart`: print the latest handoff entry + a fast health pre-flight; on the `compact` matcher, re-inject the handoff.
-- `UserPromptSubmit`: context-size check at 600k tokens (the session then runs its own mid-session save at the next pause). (A standing per-prompt reminder was removed: the stop-time checks already enforce it, and repeating pressure text every turn made the model over-react.)
+- `UserPromptSubmit`: context-size check at 600k tokens (the session then runs its own mid-session save at the next pause). (Don't add a standing reminder of the rules to every prompt: the stop-time checks already enforce them, and repeating pressure text every turn makes the model over-react.)
 - `PreToolUse Bash`: secrets in a commit; stash guard; path quoting; push-suppression guard; email-send guard; recursive-delete enumeration; commit-branch check; unbounded read block; output hygiene.
 - `PreToolUse Read`: unbounded read of 500+ lines → block with two exits.
 - `PreToolUse Write|Edit`: memory-file size cap (warn 94%, deny 99%); symlink redirect; path check for files that belong in the notes vault.

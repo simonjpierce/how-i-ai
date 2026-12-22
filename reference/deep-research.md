@@ -15,7 +15,7 @@ Before the AI touches the open web, it searches **the sources you've already vet
 The non-obvious requirement: those sources have to be **searchable on your own machine**, not locked inside a cloud account. The pattern that works:
 
 - **A local mirror of your reference manager** — the abstract and metadata of everything you've saved, each linked to its source.
-- **A full-text sidecar for every paper you can** — the extracted body text of a paper, pulled in alongside its metadata as a searchable file. With a cheap plain-text extractor the whole library can be done in one batch and topped up nightly (the maintainer's covers about 6,300 of 8,100 papers); with an expensive one, grow it paper by paper as papers are read deeply.
+- **A full-text sidecar for every paper you can** — the extracted body text of a paper, pulled in alongside its metadata as a searchable file. With a cheap plain-text extractor the whole library can be done in one batch and topped up nightly; with an expensive one, grow it paper by paper as papers are read deeply.
 - **A coverage gate.** Count the *distinct* relevant sources the library search surfaces. Above a threshold (the maintainer uses ~6), treat the topic as well-covered by your own material and run the broad web pass as an independent quality check rather than the primary source. Below it, the few hits still go in — labelled as a curated subset — and the web carries more of the load. One caution: relevance scores often saturate near the top, so judge coverage by *count of distinct sources that survive a relevance read*, not by raw score.
 
 ## Decompose so it doesn't time out

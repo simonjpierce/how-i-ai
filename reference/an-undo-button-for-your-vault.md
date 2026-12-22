@@ -29,14 +29,14 @@ Two further copies follow the same pattern for other data: the shared team cloud
 
 - `rclone sync` of the whole vault to a Drive folder, with `--backup-dir` pointing at a dated trash folder: anything the sync would overwrite or delete is moved there instead. Trash folders older than 30 days are purged at the end of each run.
 - It runs once a night deliberately. Sync services propagate a deletion within seconds; this copy doesn't see the mistake until the next nightly run, and anything that run overwrites or deletes is kept in the dated holding folder for 30 days after that.
-- **Pin the destination by folder ID**, not by name (`--drive-root-folder-id`). Name-based path resolution on Google Drive once misfiled about 50 dated trash folders at the Drive root. With the root pinned, the worst possible misfile stays inside the backup folder. A guard at the end of each run counts dated folders at the Drive root and raises a task if any appear; it never deletes them.
+- **Pin the destination by folder ID**, not by name (`--drive-root-folder-id`). Name-based path resolution on Google Drive can misfile dated trash folders at the Drive root; with the root pinned, the worst possible misfile stays inside the backup folder. A guard at the end of each run counts dated folders at the Drive root and raises a task if any appear; it never deletes them.
 - **Wait for the network.** A job scheduled for 03:15 often fires before the network is back after the laptop wakes. Poll until the login host resolves (up to ~3 minutes) before starting, then retry a failed sync on a widening ladder (10, 20, 40 minutes). A plain 30-second retry fails the same way the first attempt did.
 - Log an explicit `Sync complete` line on success, and a failure line that says in words that no copy exists for today.
 
 ## Layer 3 — the machinery
 
 - **AI configuration**: the configuration folder is its own git repo, committed and pushed daily after the overnight jobs finish, under a lock shared with anything else that commits there. Consecutive push failures are counted, and two in a row raise an alert.
-- **Machine infrastructure**, weekly: copy into the vault the hook and settings files, the scheduled-job definitions (mirroring the live set, so retired jobs drop out), helper scripts, package lists (`brew`, `pipx`, global `npm`, the AI CLI version), the search tool's config, and the cloud-copy config **with its login tokens stripped**. Script folders that already have their own git repository are left out; a second copy of those in the vault drifted when sessions edited the copy thinking it was live. Sweep whole folders rather than hand-picked file lists (see failure modes), and exclude Python virtual environments: they rebuild from the requirements file, and a 125 MB one inside the vault crashed Obsidian.
+- **Machine infrastructure**, weekly: copy into the vault the hook and settings files, the scheduled-job definitions (mirroring the live set, so retired jobs drop out), helper scripts, package lists (`brew`, `pipx`, global `npm`, the AI CLI version), the search tool's config, and the cloud-copy config **with its login tokens stripped**. Script folders that already have their own git repository are left out; a second copy of those in the vault drifts as soon as a session edits it thinking it's live. Sweep whole folders rather than hand-picked file lists (see failure modes), and exclude Python virtual environments: they rebuild from the requirements file, and a large one inside the vault can crash Obsidian.
 - **The rebuild guide updates itself.** The weekly job ends by regenerating the marked sections of the new-machine guide (installed packages, skills, hooks, scheduled jobs) from the live machine, writing only when something changed. The hand-written steps around those sections (order of installs, re-authentication, verification checklist) stay prose.
 
 ## The restore drill
@@ -56,12 +56,12 @@ Guardrails: the drill never touches the live vault or either backup; its only wr
 - **Off-machine dead man's switch**: the two vault backups and the configuration backup ping [healthchecks.io](https://healthchecks.io) on success and on known failure. If a ping doesn't arrive on schedule, the service raises the alarm itself, which catches the case no local check can: the laptop is dead, asleep for a week, or the scheduler never started the job. A failed ping is only logged; it never marks the backup itself as failed.
 - **Weekly checks**: the shared-folder copy must have a finished run within 8 days and a non-empty destination; the photo backup alerts when a drive's last *successful* copy is more than 14 days old. A broader weekly infrastructure check confirms every scheduled job is loaded and its script exists.
 
-## Failure modes (all real)
+## Failure modes
 
-- **Ten weeks of a file silently missing from git.** The size guard unstaged an automation-rewritten log over 2 MB every night and warned into a log nobody read, while every backup run reported success. Fix: record exclusions in a state file and have the morning check report them, as above.
-- **No Drive copy for a day, and nobody knew.** The sync died 25 minutes in on a DNS drop; the single 30-second retry failed identically; the health check still reassured that git-excluded files were "covered by Drive". Fix: the retry ladder, and a check that only claims cover it has confirmed today.
-- **Backups landing in the wrong place.** Name-based Drive paths put about 50 dated folders at the Drive root. Fix: pin the root folder ID, plus the stray guard.
-- **Uncovered scripts.** Hand-picked lists of files to copy silently missed new scripts until someone went looking. Fix: sweep whole folders with excludes.
+- **A file silently missing from git.** The size guard can unstage the same oversized log every night and warn into a log nobody reads, while every backup run reports success. Record exclusions in a state file and have the morning check report them, as above.
+- **No Drive copy for a day, and nobody knows.** A network drop kills the sync partway, and a single quick retry fails the same way. Use the retry ladder, and a check that only claims cover it has confirmed today.
+- **Backups landing in the wrong place.** Name-based Drive paths can put folders at the Drive root. Pin the root folder ID, and add the stray guard.
+- **Uncovered scripts.** Hand-picked lists of files to copy silently miss new scripts. Sweep whole folders with excludes.
 - **Git inside a sync folder.** Sync services can evict or conflict-copy files inside a `.git` folder and corrupt it. For a repo that must live inside a synced folder, keep the git objects outside it (`GIT_DIR` elsewhere, the synced folder as the work tree).
 
 ## What stays yours

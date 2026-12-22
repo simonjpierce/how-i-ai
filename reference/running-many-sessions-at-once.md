@@ -33,12 +33,12 @@ git worktree remove <repo>_<task>
 - **Fetch before you fast-forward a second tree** of the same repo: "Already up to date" against a stale remote-tracking ref is a lie, not a no-op.
 - Known limit: automations still commit to main from the base tree, so contention remains at the instant an interactive branch merges — a brief serialised op, low risk.
 
-What went wrong before the rule (one day, four sessions on one main): a revert war that took a live bug-fix as collateral; a review from a worktree branched off stale main flagging the sibling's commits as regressions (two wasted rounds); uncommitted edits lost to a sibling's `git clean`.
+What goes wrong without the rule: a revert war that takes a live bug-fix as collateral; a review from a worktree branched off stale main flagging a sibling's commits as regressions; uncommitted edits lost to a sibling's `git clean`.
 
 ## The branch check and the push rules
 
 - **Before any commit, in any repo**, check `git branch --show-current`. Commits on a planned feature branch (in its own worktree) are legitimate. The trap is a shared tree left on a stale branch by background work: a commit there never reaches `origin/main`. If a commit landed on a branch it wasn't meant for, inspect the commits and any uncommitted changes, cherry-pick yours to main and push main; remove the stray commit from the stale branch (`git reset --hard HEAD~1`) *only* after confirming it's yours and wasn't pushed there (`git log origin/<branch>..HEAD` shows it). Never reset a branch merely because it differs from main. A `PreToolUse Bash` hook on `git commit` can enforce the check.
-- **Never suppress a push's stderr, never chain a fallback onto a push**: `git push -q … 2>/dev/null || git push <alt>` ate a double non-fast-forward rejection and the session reported "pushed". After any push that matters, verify the remote head advanced (`git rev-parse origin/main` after `git fetch`). A hook flags the suppressed-push shape.
+- **Never suppress a push's stderr, never chain a fallback onto a push**: `git push -q … 2>/dev/null || git push <alt>` swallows a rejected push, and the session reports "pushed". After any push that matters, verify the remote head advanced (`git rev-parse origin/main` after `git fetch`). A hook flags the suppressed-push shape.
 
 ## Stale parked instructions
 
@@ -59,7 +59,7 @@ One helper for every read-modify-write on a file many writers touch (logs, ledge
 - **Optimistic check**: hash the bytes read under the lock, re-hash from disk immediately before the replace; mismatch → abort with a named error rather than overwrite. Never retry or merge automatically — the lock is prevention; the check is the signal that prevention failed.
 - An environment-variable bypass for rollback if the locking itself misbehaves.
 
-The concrete failure: the session-error archive held 18 rows from one morning against 329 failures in the week. Cause one: rotation was a plain `mv` (single slot, each start clobbered the last). Cause two, after fixing that: an unlocked append-then-prune raced across ~90 daily session starts. Both looked, from the outside, like "the writer hooks are broken".
+Without the helper, entries quietly vanish: rotating with a plain `mv` leaves a single slot that each session start clobbers, and an unlocked append-then-prune races when many sessions start. Both look, from the outside, like "the writer hooks are broken".
 
 ## Reading a scary notification
 

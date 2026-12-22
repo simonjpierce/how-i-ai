@@ -50,7 +50,7 @@ Simon is the primary reviewer. Small obvious fixes can merge after one approval;
 
 ## A note on private information
 
-Treat everything here as shareable — it's Simon's general approach to working with AI, and the repo may be opened more widely over time. Keep out:
+This repo is public, so treat everything here as shareable. Keep out:
 
 - API keys, OAuth tokens, credentials.
 - Unpublished research data.

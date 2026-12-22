@@ -11,7 +11,7 @@ Conventions (from the locked exemplars `the-science-workflow.md` + `00-the-philo
 - LINKS: GitHub-relative only (./other-workflow.md), and ONLY to files that actually exist
   in the repo. No absolute local paths. A workflow MAY link to its deeper companion in
   ../reference/<same-slug>.md (the sanitised actual method) — add that as a footer link at
-  the end of the doc. There are still no ../skills/ targets: even a reference is a
+  the end of the doc. There are no ../skills/ targets: even a reference is a
   DESCRIPTION to adapt, not a shipped skill to copy. The workflow itself stays self-contained
   (describe the capability fully enough that the reader's agent can build it from the workflow
   alone); the reference is an optional deeper layer, not a dependency.
@@ -28,8 +28,7 @@ Conventions (from the locked exemplars `the-science-workflow.md` + `00-the-philo
   spine) where the point is the idea, not a tool — don't force names there; (2) when the
   concrete tool already has its own workflow doc, link out to it rather than re-naming
   inline. NOTE: a doc can satisfy the LENGTH "cut plumbing" rule and STILL be too generic
-  — this is the separate check that catches that. (Added 2026-06-18 after an audit found
-  ~6 docs that said "do X" without naming how the maintainer actually does it.)
+  — this is the separate check that catches that.
 - Delete this comment block in real workflows.
 -->
 

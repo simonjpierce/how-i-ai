@@ -45,15 +45,15 @@ So that's the main "trick": ensure your AI-augmented work is retained in durable
 - **Claude Code** — an AI that can read and write the files on your computer, not just talk in a chat window. This is the part that matters: it's how the AI can actually *do* the work and keep the record, rather than handing you text to copy out yourself. A plain chat assistant — ChatGPT, Gemini, or Claude in a browser — can't do this. **Claude Code is what I use, and what this guide is written for.** (I also keep OpenAI's **Codex** on hand to run independent second models: Sol for everyday checks and code, and the latest Astra model for second opinions, science, and fact-checking, both on high effort — we'll come to that later, it's not something you need to get started.)
 - **Obsidian** — a free editor for those files. They're plain markdown, so any tool can read them. Obsidian is an easy way for both humans and AI to read and write notes.
 
-Because your knowledge lives in *your* files rather than inside any one AI's memory, **you're never locked in.** I use Claude Code today; if something better comes along tomorrow, I can switch to it and lose nothing — my notes, decisions, and context all sit on my own computer, not inside the AI's proprietary memory system. The AI model is a commodity; your vault is your own knowledge base. (That's also why this guide just names Claude Code — it's what I actually use, for now. The Obsidian vault is what makes it easy to change engines later if you want to.)
+Because your knowledge lives in *your* files rather than inside any one AI's memory, **you're never locked in.** If something better comes along tomorrow, I can switch to it and lose nothing — my notes, decisions, and context all sit on my own computer, not inside the AI's proprietary memory system. The AI model is a commodity; your vault is your own knowledge base. (The Obsidian vault is what makes it easy to change engines later if you want to.)
 
 Everything else here is detail that makes this run smoothly.
 
-## How I work now (December 2026)
+## How I work
 
-The short version of where this has got to, for me. The detail is in [how it all fits together](./workflows/how-it-all-fits-together.md).
+The short version. The detail is in [how it all fits together](./workflows/how-it-all-fits-together.md).
 
-- **One app, one session per job.** Everything runs in the Claude desktop app's Code tab on my Mac; I don't use a terminal. Each piece of work gets its own session in the sidebar, and I reach the same sessions from my phone when I'm away from the desk. I mostly talk rather than type, straight into the app; I no longer use ChatGPT for transcription.
+- **One app, one session per job.** Everything runs in the Claude desktop app's Code tab on my Mac; I don't use a terminal. Each piece of work gets its own session in the sidebar, and I reach the same sessions from my phone when I'm away from the desk. I talk rather than type almost all the time, straight into the app.
 - **A chief of staff.** One long-running session starts the work, checks what comes back against the files, manages the specialist agents like a line manager, and brings me only what needs me.
 - **A team of specialists.** One agent per area of my work and life, each with its own notes, ranked list and record of my rulings, working through its list during the day.
 - **A strategic advisor.** A peer, not a manager: it holds my longer-term goals and asks whether the day's plan actually serves them.
@@ -61,7 +61,7 @@ The short version of where this has got to, for me. The detail is in [how it all
 - **Two Claude models, both on high effort.** Fable 5.2 runs the chief of staff and the strategic advisor; Opus 5.6 runs every other session.
 - **A second opinion from a different company.** I quite often ask the latest Astra model from OpenAI for its own independent view, to cross-check Claude. It checks the important work, and sits beside the chief of staff and the advisor so they argue things out before anything reaches me.
 
-It doesn't all work yet; [what still goes wrong](./workflows/what-still-goes-wrong.md) is the honest list.
+Things will still go wrong now and then; [common problems](./workflows/common-problems.md) covers the usual ones and what to do about them.
 
 ## At a glance
 
@@ -144,7 +144,7 @@ This is the full map. Read the on-ramp (section 1) in order; each page points yo
 ### 1. Start here — read these in order
 
 - [The philosophy](./workflows/00-the-philosophy.md) — why the vault-as-memory model works; the one idea everything rests on. (A short read, not a task.)
-- [How it all fits together](./workflows/how-it-all-fits-together.md) — how I actually work now: the desktop app, a chief of staff and a team of specialist agents, a strategic advisor, the morning walk, one list for the day, and a second model checking the first. (Orientation, not something you build.)
+- [How it all fits together](./workflows/how-it-all-fits-together.md) — how I actually work: the desktop app, a chief of staff and a team of specialist agents, a strategic advisor, the morning walk, one list for the day, and a second model checking the first. (Orientation, not something you build.)
 - [Set up the stack](./workflows/01-set-up-the-stack.md) — Obsidian + a file-capable AI; the foundation everything else builds on.
 - [Teach it who you are](./workflows/02-teach-it-who-you-are.md) — the onboarding interview that fills in your standing-instructions file and sets up your vault folders.
 - [Your first month](./workflows/your-first-month.md) — what to switch on, in what order: real projects on day one, a chief of staff and specialist agents from the start, the rest only when the work asks for it.
@@ -166,7 +166,7 @@ How the work actually gets organised once there's a lot of it: where you work, w
 - [The interview loop](./workflows/the-interview-loop.md) — let those specialists ask *you* what they can't work out, and answer by talking on a walk.
 - [The daily coach](./workflows/the-daily-coach.md) — plan the day from your real inputs, then get walked through it one task at a time — one daily plan for the main work, what it crowds out, and the email replies that matter. For when the to-do pile is the thing stopping you from starting.
 - [Running many sessions at once](./workflows/running-many-sessions-at-once.md) — five conversations on the same files: make the others visible, build in worktrees, lock what's shared, re-verify parked steps.
-- [The overnight workhorse](./workflows/the-overnight-workhorse.md) — hand off work that doesn't need you watching: the full overnight queue, and why I now keep the night for routine drafting and start bigger jobs in the daytime.
+- [The overnight workhorse](./workflows/the-overnight-workhorse.md) — hand off work that doesn't need you watching: routine drafting at night, bigger jobs in the daytime where you can see them, and the full overnight queue if you want it.
 - [Managing your token budget](./workflows/managing-your-token-budget.md) — the AI re-reads everything on every turn; see the size, keep bulk out, reset on purpose — how to run all this on a fixed subscription without hitting the ceiling.
 
 ### 4. The science & scholarship core — the spine
@@ -213,7 +213,7 @@ How the system improves itself, stays tidy, and doesn't lose things:
 - [Clearing clutter from your workflows](./workflows/clearing-clutter-from-your-workflows.md) — the counterpart to growing: prune the cruft your commands accrete over time, with a check that proves nothing load-bearing was lost.
 - [Nothing rots](./workflows/nothing-rots.md) — every deferral names an owner, a surface and a trigger, or it's a loss dressed as a plan; dated decisions get walked.
 - [Parking a thread](./workflows/parking-a-thread.md) — stop working on something for weeks and let a cold session resume it in one move: one living doc with a pickup prompt, plus a reminder that fires.
-- [What still goes wrong](./workflows/what-still-goes-wrong.md) — the honest list: drafts that don't get sent, hand-offs that drop work, checks that test the wrong thing, assistants that over-ask or turn a passing remark into a rule, and the supervision that hasn't gone away.
+- [Common problems](./workflows/common-problems.md) — drafts that don't get sent, hand-offs that drop work, checks that test the wrong thing, assistants that over-ask or turn a passing remark into a rule, and what to do about each.
 
 ---
 

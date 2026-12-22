@@ -11,7 +11,7 @@ One engine, two jobs. Getting them the wrong way round is the classic mistake.
 - **Fresh assessment (the panel, no iteration).** A question answered *once* — a decision, a cross-check, "what do the models, taken together, think about X?" All members hit the **same frozen input** in parallel; the synthesiser reconciles; you stop. The whole value is maximally independent perspectives on one input. Never mutates the input.
 - **Document review (panel once, fold once).** A plan, spec or draft gets one independent check and one fix pass. The reviewers read the same frozen version; the synthesiser reconciles the findings; the builder folds the verified fixes once and proceeds. No re-review by default.
 
-Both modes begin with independent reads of the same frozen input. Fresh assessment ends with a synthesis; document review adds one fold. Repeated loops mostly found very unlikely edge cases.
+Both modes begin with independent reads of the same frozen input. Fresh assessment ends with a synthesis; document review adds one fold. Repeated loops mostly find very unlikely edge cases.
 
 ## The panel (both modes)
 

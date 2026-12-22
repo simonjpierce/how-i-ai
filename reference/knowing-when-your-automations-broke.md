@@ -40,15 +40,15 @@ Pre-flight — known open (deferred; cross-referenced to Friction Log):
 
 An issue is demoted to "known" only if its key (the job label, the symlink name) appears *inside an entry whose header is `[OPEN]` or `[STUCK]`* in the friction log — an entry-aware scan, so a mention inside a `[RESOLVED]` entry does not count. Anything unclassifiable (no key, log missing, parse error) stays in the loud block. Safe direction: a real failure must never hide among accepted noise.
 
-Suppress the whole pre-flight for machine-spawned sessions (an environment variable the runner sets): a batch job doesn't need orientation, and the handoff text was once treated as the task by a spawned agent.
+Suppress the whole pre-flight for machine-spawned sessions (an environment variable the runner sets): a batch job doesn't need orientation, and a spawned agent can mistake the handoff text for its task.
 
 ## Outcome-based health checks
 
 Each check names the evidence a real success leaves. Examples from the maintainer's set:
 
-- **Backup ran** → wrong. **Backup succeeded**: the log contains an explicit success line for today (the last line can be a "push failed" warning), *and* the second tier (cloud copy) produced today's file, *and* the pre-commit size guard did not unstage anything — that guard "warns to a log nobody reads" and had excluded the same large file every night for ten weeks while every run reported success. Alert on the third consecutive miss (travel blips self-heal).
+- **Backup ran** → wrong. **Backup succeeded**: the log contains an explicit success line for today (the last line can be a "push failed" warning), *and* the second tier (cloud copy) produced today's file, *and* the pre-commit size guard did not unstage anything (otherwise the same large file can be left out every night while every run reports success). Alert on the third consecutive miss (travel blips self-heal).
 - **Skill files intact**: every skill path resolves to a non-empty file; a zero-byte file is restored from git automatically and the restore is logged as `Auto-fixed`.
-- **Weekly infrastructure check** (Monday): every registered job's plist loads and its script exists; every hook referenced in `settings.json` exists and is executable; MCP servers respond; credential files present; cloud sync not stuck; search index healthy and under a size ceiling (the maintainer's grew to 15GB, 85% dead data). Writes a vault report only on failure and creates a to-do; silent otherwise.
+- **Weekly infrastructure check** (Monday): every registered job's plist loads and its script exists; every hook referenced in `settings.json` exists and is executable; MCP servers respond; credential files present; cloud sync not stuck; search index healthy and under a size ceiling (an unchecked index can grow to many gigabytes, most of it dead data). Writes a vault report only on failure and creates a to-do; silent otherwise.
 - **Run-log hygiene**: every job logs to its own `.out`/`.err` pair with the date in each line, and a wrapper appends a one-line result to the intake page only when there's something to say.
 
 ## Concurrency on shared files
@@ -58,7 +58,7 @@ Many sessions and jobs append to the same few files. Two rules:
 - **Atomic replace, always**: write to a temp file, `fsync`, `os.replace`. Never open the target for writing before you've finished reading it (the classic `open(p,'w').write(open(p).read()…)` truncates first and saves an empty file).
 - **Lock the read-modify-write**: a private lock directory; `mkdir` as the atomic test-and-set where `flock` isn't available; reclaim locks older than ~60s so a killed process can't wedge it; failing to take the lock is a clean no-op that the next run retries. Add an optimistic check — hash the bytes read under the lock, re-hash immediately before the replace, abort on mismatch rather than silently overwrite the other writer.
 
-The failure this prevents: the session error archive captured 4 of 312 failures across a week because each session start rotated it with a plain `mv`, and later because two starts raced the append. Both fixes were mechanical; the *symptom* looked like "the writer hooks don't work" and cost a long investigation before anyone checked the archive step.
+The failure this prevents: entries that quietly vanish, because each session start rotates the file with a plain `mv` or two starts race the append. The *symptom* looks like "the writer hooks don't work", so check the archive step first.
 
 ## What stays yours
 

@@ -17,7 +17,7 @@ A useful guide carries both halves:
 
 ## Learn from the sent version
 
-Keep the original AI draft, the edits you made and the text you actually sent. Compare all three to find what you kept, removed or rewrote, then fold recurring voice choices into the matching guide with examples. Learn from the sent text rather than assuming an unsent draft was accepted. This is still early in the maintainer's use: only a handful of drafts have been sent through it so far.
+Keep the original AI draft, the edits you made and the text you actually sent. Compare all three to find what you kept, removed or rewrote, then fold recurring voice choices into the matching guide with examples. Learn from the sent text rather than assuming an unsent draft was accepted.
 
 ## Two moves, kept separate
 

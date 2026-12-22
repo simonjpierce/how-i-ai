@@ -42,7 +42,7 @@ Optional sections below those.
 | `resolved` | done; terminal | archived at close-out |
 | `promoted — <doc>` | content moved to a process doc; original kept as a pointer; terminal | — |
 
-Keep this vocabulary separate from any spec-status vocabulary you use; merging them was tried and confused both.
+Keep this vocabulary separate from any spec-status vocabulary you use; merging them confuses both.
 
 ## Filing
 
@@ -62,13 +62,13 @@ Keep this vocabulary separate from any spec-status vocabulary you use; merging t
 5. **Remind.** Create the to-do with the `## Pickup prompt` in its notes, due date from the condition where it has one.
 6. **Checkpoint.** Flush handoff and logs; scoped commit.
 
-Redundancy the maintainer removed: the park command once carried its own document-writing logic (284 lines); now 109 lines composing three owners. If two commands both know the document's shape, they drift.
+Keep the park command free of its own document-writing logic: if two commands both know the document's shape, they drift.
 
 ## Automatic currency
 
 A script run by the save and close-out commands checks the session's edit set against every live State of Play's `related-files:`. On overlap: bump `last-active:`, append a dated one-liner under `Where we got to`. This is why the doc outranks the handoff log — it's kept current without anyone remembering to.
 
-## Failure modes seen
+## Failure modes
 
 - **Title overload.** "State of Play" gets used for non-paused collation docs; match on status too.
 - **Duplicate reminders on resume-and-re-pause.** Most task apps can't update a to-do from a script; a second park creates a second reminder. Say so in the confirmation so the old one can be deleted.
