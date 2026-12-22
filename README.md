@@ -7,7 +7,7 @@ A working system for doing real research, writing, and operations work *with* AI
 > 1. Install the free [Claude desktop app](https://claude.ai/download) and open its **Claude Code** tab. (Claude Code is the version of Claude that can read and write files on your computer — that's the whole difference from a chat window.) The app is free, but **the Claude Code tab needs a paid Claude plan** — a free Claude account can't use it. See [which subscriptions](./workflows/01-set-up-the-stack.md#which-subscriptions-start-cheap-upgrade-only-when-you-hit-real-limits).
 > 2. Paste this link into it — `github.com/simonjpierce/how-i-ai` — and say: *"Read this repo and help me set it up for my work."*
 > 3. It'll ask you some questions. Answer by talking (hold the mic button), as loosely as you like — it does the writing.
-> 4. One setting worth changing straight away: the model. The default isn't the best communicator — see [which model I use and how to switch](./workflows/01-set-up-the-stack.md#which-model--and-how-to-change-it).
+> 4. One setting worth checking straight away: the model. You want the newest Claude Opus — see [which model I use and how to switch](./workflows/01-set-up-the-stack.md#which-model--and-how-to-change-it).
 >
 > That's it. You don't need to read the rest of this page first; the AI will. Everything below is here for when you want to understand *why* it works, or want to see what becomes possible once the foundation is in place.
 >
@@ -42,7 +42,7 @@ So that's the main "trick": ensure your AI-augmented work is retained in durable
 
 **Two things make it work:**
 
-- **Claude Code** — an AI that can read and write the files on your computer, not just talk in a chat window. This is the part that matters: it's how the AI can actually *do* the work and keep the record, rather than handing you text to copy out yourself. A plain chat assistant — ChatGPT, Gemini, or Claude in a browser — can't do this. **Claude Code is what I use, and what this guide is written for.** (I also keep OpenAI's **Codex** on hand to run independent second models: Sol for everyday checks and code, Astra for science and fact-checking, both on high effort — we'll come to that later, it's not something you need to get started.)
+- **Claude Code** — an AI that can read and write the files on your computer, not just talk in a chat window. This is the part that matters: it's how the AI can actually *do* the work and keep the record, rather than handing you text to copy out yourself. A plain chat assistant — ChatGPT, Gemini, or Claude in a browser — can't do this. **Claude Code is what I use, and what this guide is written for.** (I also keep OpenAI's **Codex** on hand to run independent second models: Sol for everyday checks and code, and the latest Astra model for second opinions, science, and fact-checking, both on high effort — we'll come to that later, it's not something you need to get started.)
 - **Obsidian** — a free editor for those files. They're plain markdown, so any tool can read them. Obsidian is an easy way for both humans and AI to read and write notes.
 
 Because your knowledge lives in *your* files rather than inside any one AI's memory, **you're never locked in.** I use Claude Code today; if something better comes along tomorrow, I can switch to it and lose nothing — my notes, decisions, and context all sit on my own computer, not inside the AI's proprietary memory system. The AI model is a commodity; your vault is your own knowledge base. (That's also why this guide just names Claude Code — it's what I actually use, for now. The Obsidian vault is what makes it easy to change engines later if you want to.)
@@ -53,12 +53,13 @@ Everything else here is detail that makes this run smoothly.
 
 The short version of where this has got to, for me. The detail is in [how it all fits together](./workflows/how-it-all-fits-together.md).
 
-- **One app, one session per job.** Everything runs in the Claude desktop app's Code tab on my Mac; I don't use a terminal. Each piece of work gets its own session in the sidebar, and I reach the same sessions from my phone when I'm away from the desk, mostly by talking.
+- **One app, one session per job.** Everything runs in the Claude desktop app's Code tab on my Mac; I don't use a terminal. Each piece of work gets its own session in the sidebar, and I reach the same sessions from my phone when I'm away from the desk. I mostly talk rather than type, straight into the app; I no longer use ChatGPT for transcription.
 - **A chief of staff.** One long-running session starts the work, checks what comes back against the files, manages the specialist agents like a line manager, and brings me only what needs me.
 - **A team of specialists.** One agent per area of my work and life, each with its own notes, ranked list and record of my rulings, working through its list during the day.
 - **A strategic advisor.** A peer, not a manager: it holds my longer-term goals and asks whether the day's plan actually serves them.
 - **A morning walk and one list.** The system prepares overnight, asks me only the questions whose answers start real work while I walk, and then coaches me through one short list at my desk, one thing at a time. I make the decisions and press Send.
-- **A second model beside the first.** A model from a different company checks the important work, and sits beside the chief of staff and the advisor so they argue things out before anything reaches me.
+- **Two Claude models, both on high effort.** Fable 5.2 runs the chief of staff and the strategic advisor; Opus 5.6 runs every other session.
+- **A second opinion from a different company.** I quite often ask the latest Astra model from OpenAI for its own independent view, to cross-check Claude. It checks the important work, and sits beside the chief of staff and the advisor so they argue things out before anything reaches me.
 
 It doesn't all work yet; [what still goes wrong](./workflows/what-still-goes-wrong.md) is the honest list.
 
